@@ -813,6 +813,10 @@
 
   /* ── 새로고침 (캐시 우회) ────────────── */
   // iOS 홈 화면 웹앱·중간 CDN 캐시까지 건너뛰도록 주소에 새 값을 붙여 다시 연다.
+  // 불러온 뒤에는 주소를 원래대로 되돌려, 홈 화면 아이콘에 옛 주소가 남지 않게 한다.
+  if (location.search.indexOf("v=") !== -1 && window.history && history.replaceState){
+    try { history.replaceState(null, "", location.pathname); } catch(e){}
+  }
   var refreshBtn = $("#refreshBtn");
   if (refreshBtn) refreshBtn.addEventListener("click", function(){
     refreshBtn.classList.add("spin");
