@@ -557,7 +557,7 @@
         <div class="fact"><dt>보험</dt><dd>NH농협 해외여행보험<span>2인 · 3,150원 · 가입 완료</span></dd></div>
         <div class="fact"><dt>마운자로</dt><dd>6개월분 694,577원<span>12/14 호텔 도착 확정 · 두 분 합계</span></dd></div>
         <div class="fact"><dt>유모차</dt><dd>사이벡스 리벨 (매직 블랙)<span>#45111 · ¥29,975 · 범퍼바 무료 · 12/8 18:10 발송 완료(사가와 5642********) · 호텔 프런트 보관 승인 완료</span></dd></div>
-        <div class="fact"><dt>면세점</dt><dd>롯데인터넷면세점 구매예약<span>신청번호 …569575 · <b>12/11 09:05 결제 마감</b> · 출국일에 인도장 수령</span></dd></div>
+        <div class="fact"><dt>면세점</dt><dd>롯데인터넷면세점 구매예약<span>신청번호 …569575 · <b>12/11 09:05 결제 마감</b> · 출국일에 인도장 수령 예정</span></dd></div>
         <div class="fact"><dt>합계</dt><dd>1,775,915원<span>항공+숙소+마운자로 · 주차비·리벨 별도</span></dd></div>
         <div class="fact"><dt>예약번호</dt><dd>B9****<span>YONG BORAM · KANG SEONGHO</span></dd></div>
       </dl>
@@ -730,7 +730,7 @@
         <li><b>쿠팡 후기 250건 · 랭킹 점수 7,161점</b> — 12/8 미작성 17건 5줄 리뷰 작성 완료(+2,827점)</li>
         <li><b>네이버페이 구매확정 대기 2건</b> — 빈티지 램프 31,500원(발송 확인·지연 체크 필요) · 아기 코알라 바라클라바 32,000원 → <b>12/12 자동확정</b></li>
         <li><b>쿠팡 김 부분취소</b> — 17,780원 취소 반영됨</li>
-        <li><b>롯데홈쇼핑 사은 적립</b> — 분유 주문 274,900원은 20만 원 구간이라 <b>1.5만 원 적립</b> 신청 대상입니다(구매 후 이벤트 페이지에서 신청)</li>
+        <li><b>롯데홈쇼핑 사은 적립</b> — 분유 주문 274,900원이 적립 이벤트 구간에 해당하는지 이벤트 페이지(evt_no=304249)에서 확인해 신청</li>
       </ul>
       <p class="note">구매확정을 미루면 위 날짜에 자동 확정됩니다. 물건 상태를 보고 확정해 주세요.</p>
     </div>
@@ -1022,8 +1022,10 @@
       if (!c) return;
       if (left <= 0){ el.classList.add("past"); c.textContent = "지남"; return; }
       el.classList.remove("past");
-      var d = Math.ceil(left / 86400000);
-      c.textContent = d <= 3 ? human(left) : "D-" + d;
+      // 날짜만 비교해 D-표기 (시각 차이로 하루씩 어긋나지 않게)
+      var tp = kstParts(new Date(t)), np = kstParts(new Date(now));
+      var dayDiff = Math.round((Date.UTC(tp.y, tp.mo - 1, tp.da) - Date.UTC(np.y, np.mo - 1, np.da)) / 86400000);
+      c.textContent = left < 3 * 86400000 ? human(left) : "D-" + dayDiff;
       el.classList.toggle("soon", left < 3 * 86400000);
     });
   }
