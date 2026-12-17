@@ -673,7 +673,7 @@
         <ul class="sched">
           <li><time>09:00</time><div>호텔 조식 <span class="sub">불포함 · 1인 ¥2,500 현장 결제 (5세 이하 무료)</span></div></li>
           <li><time>10:00</time><div><span class="hl">캐널시티 하카타</span> → 하카타역 아뮤플라자·한큐 <span class="sub">도보 7분 · 하카타엔 빅카메라 없음 → 요도바시 하카타(09:30~22:00) · 사케는 4층 로피아(현금만·면세 불가)</span></div></li>
-          <li><time>11:15</time><div>LJ448 모바일 체크인 오픈 <span class="sub">폰에서 체크인 완료</span></div></li>
+          <li><time>11:15</time><div>LJ448 모바일 체크인 오픈 <span class="sub">폰에서 바로 체크인 · 내일 11:20 FUK → 12:55 ICN T2</span></div></li>
           <li><time>11:19</time><div><span class="hl">돈키호테 中洲</span> — 네이버페이 QR <span class="sub">45,407엔(381,133원) + 193엔(1,620원) · LIVE JAPAN 쿠폰 · J-TaxRefund 면세 등록</span></div></li>
           <li><time>14:00</time><div>점심 키와미야 <span class="sub">우마카요코초·하카타 지하가 중 택1 · 네이버페이 QR</span></div></li>
           <li><time>17:56</time><div>쇼퍼즈 후쿠오카 <span class="sub">11,669엔(99,856원) · 네이버페이 QR</span></div></li>
@@ -764,7 +764,7 @@
     <div class="sec-head">
       <span class="sec-ico">👶</span>
       <h2>유원이 &amp; 반려묘</h2>
-      <span class="sec-meta">가족 · 여행 중 언니 댁</span>
+      <span class="sec-meta">가족 · 오늘 귀국 · 언니 댁</span>
     </div>
     <div class="grid2">
       <div class="card">
@@ -1092,11 +1092,13 @@
 
     // 디데이
     var dep = Date.parse("2026-12-15T00:00:00+09:00");
+    var backDay = Date.parse("2026-12-17T00:00:00+09:00");
     var back = Date.parse("2026-12-17T13:00:00+09:00");
     var ddayTxt, ddaySmall = "출국까지";
     var diff = Math.ceil((dep - now) / 86400000);
     if (now < dep){ ddayTxt = "D-" + diff; }
-    else if (now < back){ ddayTxt = "여행 중"; ddaySmall = "후쿠오카"; }
+    else if (now < backDay){ ddayTxt = "여행 중"; ddaySmall = "후쿠오카"; }
+    else if (now < back){ ddayTxt = "귀국일"; ddaySmall = "후쿠오카"; }
     else { ddayTxt = "D+" + Math.ceil((now - back) / 86400000); ddaySmall = "다녀왔습니다"; }
     ["#dday","#ddayBox"].forEach(function(sel){
       var el = $(sel);
